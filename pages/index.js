@@ -60,8 +60,8 @@ export default function Home() {
           <article id="notes">
 <div><small>01 / Field notes &nbsp;·&nbsp; Minneapolis</small>
 <h2>Where to put<br/>your <i>feet</i></h2>
-<p>On the wall, I can spend ten minutes deciding where to put my left foot. On a run along the Mississippi, I barely think about it. Then the first patch of ice brings the whole question back.</p>
-<p className="second">At the gym, I pull on the same off-white tee I wore yesterday. There’s still a little chalk on the hem.</p>
+<p>Three tries, three falls. On the fourth, I moved my left foot an inch and the hold I’d been reaching for was right there.</p>
+<p className="second">Walking home along the Mississippi, I caught myself looking down at my feet again. Ice on the path. Chalk on the hem of my tee.</p>
 <a href="#shop">Explore the tees ↓</a></div>
 <button className="feature" data-piece="0"><span>Fig. 01 &nbsp; / &nbsp; RAAHII</span><img loading="lazy" decoding="async" width="900" height="900" src="/journal/tee.webp" alt="RAAHII oversized tee in Faded Bone"/><span>Faded Bone <b>View piece ↗</b></span></button>
 </article>
@@ -236,4 +236,11 @@ html:has(.cover-only),html:has(.cover-only) body{overflow:hidden;overscroll-beha
 .journal:has(.volume[open]) header,.volume[open] .closeLabel{animation:appear .16s both}
 html{scrollbar-gutter:stable;background:#eae7de}
 .tile img{height:auto;aspect-ratio:1}.feature img{height:auto;aspect-ratio:1}.volume:not(.turning) .spread{will-change:auto} @media (prefers-reduced-motion:reduce){.feature img,.tile img{transition:none}}
+
+button.bag-full, #label.bag-full {
+  color: #171714;
+  background-color: #fd5027;
+  box-shadow: 0 0 0 6px #fd5027;
+  font-weight: 700;
+}
 `;
