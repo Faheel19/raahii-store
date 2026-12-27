@@ -11,7 +11,7 @@ export default function Home() {
       <meta name="description" content="Open the Minneapolis field journal and explore RAAHII streetwear." />
       <link rel="preload" href="/journal/bouldering.jpg" as="image" />
     </Head>
-    <style>{styles}</style>
+    <style dangerouslySetInnerHTML={{ __html: styles }} />
 <main className="cover-only" ref={container}><section className="journal" id="journal" aria-label="Traveller’s journal">
 
         <div className="volume"><div className="stage">
