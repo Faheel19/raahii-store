@@ -9,17 +9,11 @@ export default function Home() {
     <Head>
       <title>RAAHII — The Movement Study</title>
       <meta name="description" content="Open the Minneapolis field journal and explore RAAHII streetwear." />
-      <link rel="preload" href="/journal/run.webp" as="image" />
+      <link rel="preload" href="/journal/bouldering.jpg" as="image" />
     </Head>
     <style>{styles}</style>
 <main className="cover-only" ref={container}><section className="journal" id="journal" aria-label="Traveller’s journal">
-        <header>
-          <a className="imprint" href="#journal"><span className="brand" lang="ur" dir="rtl"><img decoding="async" src="/journal/mark.webp" alt="راہی"/></span>RAAHII</a>
-          <nav aria-label="Store">
-            <a href="#shop">Belongings / Shop</a>
-            <button data-bag="">Bag (<span className="count">0</span>)</button>
-          </nav>
-        </header>
+
         <div className="volume"><div className="stage">
           <button className="trigger" aria-expanded="false">
             <span className="binding">
@@ -27,7 +21,7 @@ export default function Home() {
                 <span className="folio">Field journal <span>Vol. 001</span></span>
                 <strong>RAAHII</strong>
                 <span className="plate">
-                  <img fetchpriority="high" src="/journal/run.webp" alt="" />
+                  <img fetchpriority="high" src="/journal/bouldering.jpg" alt="" />
                   <svg viewBox="0 0 200 200" aria-hidden="true">
                     <path d="M14 190L52 145 43 115 119 98 145 46 184 12" fill="none" stroke="currentColor" strokeDasharray="3 3" />
                     <g fill="currentColor"><circle cx="14" cy="190" r="5"/><circle cx="52" cy="145" r="4"/><circle cx="43" cy="115" r="4"/><circle cx="119" cy="98" r="4"/><circle cx="145" cy="46" r="4"/><circle cx="184" cy="12" r="5"/></g>
@@ -49,31 +43,32 @@ export default function Home() {
             <span className="closeLabel">← Back to cover</span>
           </button>
           <div className="spread" inert="">
-            <img fetchpriority="high" src="/journal/run.webp" alt="A runner in an orange beanie by a snowy river" />
-            <div className="chapter">
-              <p>001 / Minneapolis · Winter 2026</p>
-              <h1>The Movement<br/>Study</h1>
-              <nav aria-label="Journal"><a href="#notes">Field Notes ↓</a><a href="#shop">Belongings ↓</a></nav>
-            </div>
+            <img fetchpriority="high" src="/journal/bouldering.jpg" alt="A climber in a RAAHII tee gripping a bouldering hold" />
+            <div className="drift" aria-hidden="true"></div>
+            <a className="route" href="#shop">
+              <div className="chapter">
+                <h1>RAAHII</h1>
+                <p>Chapter 001 — The Movement Study</p>
+                <em>Find your route.</em>
+              </div>
+            </a>
           </div>
           </div></div>
-          <article id="notes">
+      </section>
+      <section id="shop" tabIndex="-1">
+<div className="row"><a href="#journal">↑ Journal</a><a href="#notes">Field Notes ↓</a><span>Collection 01 / 03 pieces</span><button data-bag="">Bag (<span className="count">0</span>)</button></div>
+<h2>Belongings</h2>
+<div id="grid"></div>
+<div className="row endshop"><a href="#journal">RAAHII ↑</a><span>Minneapolis / Winter 2026</span></div>
+</section>
+<div className="journal"><article id="notes">
 <div><small>01 / Field notes &nbsp;·&nbsp; Minneapolis</small>
 <h2>Where to put<br/>your <i>feet</i></h2>
 <p>Three tries, three falls. On the fourth, I moved my left foot an inch and the hold I’d been reaching for was right there.</p>
 <p className="second">Walking home along the Mississippi, I caught myself looking down at my feet again. Ice on the path. Chalk on the hem of my tee.</p>
 <a href="#shop">Explore the tees ↓</a></div>
 <button className="feature" data-piece="0"><span>Fig. 01 &nbsp; / &nbsp; RAAHII</span><img loading="lazy" decoding="async" width="900" height="900" src="/journal/tee.webp" alt="RAAHII oversized tee in Faded Bone"/><span>Faded Bone <b>View piece ↗</b></span></button>
-</article>
-
-        
-      </section>
-      <section id="shop">
-<div className="row"><a href="#journal">↑ Journal</a><span>Collection 01 / 03 pieces</span><button data-bag="">Bag (<span className="count">0</span>)</button></div>
-<h2>Belongings</h2>
-<div id="grid"></div>
-<div className="row endshop"><a href="#journal">RAAHII ↑</a><span>Minneapolis / Winter 2026</span></div>
-</section>
+</article></div>
 <dialog aria-label="Shop"><div className="row"><span id="label"></span><button data-close="">Close ×</button></div><div id="bodyShop"></div></dialog>
 </main>
   </>;
@@ -236,6 +231,48 @@ html:has(.cover-only),html:has(.cover-only) body{overflow:hidden;overscroll-beha
 .journal:has(.volume[open]) header,.volume[open] .closeLabel{animation:appear .16s both}
 html{scrollbar-gutter:stable;background:#eae7de}
 .tile img{height:auto;aspect-ratio:1}.feature img{height:auto;aspect-ratio:1}.volume:not(.turning) .spread{will-change:auto} @media (prefers-reduced-motion:reduce){.feature img,.tile img{transition:none}}
+
+
+/* Keep the grip in frame while the cover opens. */
+.plate img,.spread>img{object-position:50% 65%}
+.spread{background:#111}
+.spread:after{pointer-events:none;background:linear-gradient(105deg,#0006,transparent 48%,#000b)}
+.drift{position:absolute;inset:0;background:url('/journal/bouldering.jpg') 50% 65%/cover no-repeat;
+  mask-image:radial-gradient(ellipse 57% 52% at 10% 0%,black 30%,transparent 95%);opacity:0;pointer-events:none}
+.route{position:absolute;inset:0;z-index:1;color:white;text-decoration:none}
+.route:focus-visible{outline:2px solid #fd5027;outline-offset:-6px}
+.journal .route:hover{text-decoration:none}
+.route .chapter{left:auto;right:5%;bottom:12%;text-align:right;text-shadow:0 1px 14px #0006}
+.route h1{font:700 clamp(50px,7.3vw,148px)/.9 Arial,sans-serif;letter-spacing:-.075em;margin:0}
+.route p{font:normal clamp(10px,1vw,16px)/1.5 'Courier New',monospace;letter-spacing:.06em;margin:1.4em 0 0;text-transform:uppercase}
+.route em{display:inline-block;font:italic clamp(22px,2.2vw,40px)/1.3 Georgia,serif;text-transform:none;letter-spacing:-.035em;margin-top:1em}
+.route em:after{content:"";display:block;width:1.5em;height:2px;background:#fd5027;margin:.35em 0 0 auto;transition:width .5s}
+.route:is(:hover,:focus-visible) em:after{width:100%}
+#shop>.row{flex-wrap:wrap}
+@media(max-aspect-ratio:1/1){
+ .route .chapter{top:max(135px,18dvh);left:6%;right:auto;bottom:auto;text-align:left}
+ .route h1{font-size:min(14vw,8dvh)}
+ .route em:after{margin-left:0}
+ .spread:after{background:linear-gradient(160deg,#0009,transparent 58%)}
+}
+@media(max-width:540px){#shop>.row:first-child span{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ html:has(.volume[open]){scroll-behavior:smooth;scroll-snap-type:y proximity}
+ .volume[open],#shop{scroll-snap-align:start}
+ .volume[open] .spread>img{transform-origin:57% 42%;animation:grip 12s .9s cubic-bezier(.32,0,.32,1) both}
+ .volume[open] .drift{animation:chalk 4.6s .45s ease-in-out both}
+ .route em{opacity:0}
+ .volume[open] .route em{animation:findRoute .85s 1.75s ease-out both}
+ @keyframes grip{to{transform:scale(1.095)}}
+ @keyframes chalk{0%{transform:translate(-3%,2%);opacity:0}45%{opacity:.43;filter:blur(5px)}100%{transform:translate(12%,-6%);opacity:0}}
+ @keyframes findRoute{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+ @supports (animation-timeline:view()){
+  .volume[open]{view-timeline-name:--chapter}
+  .volume[open] .stage{animation:leaveChapter linear both;animation-timeline:--chapter;animation-range:exit 0% exit 100%}
+  @keyframes leaveChapter{to{opacity:.15;transform:translateY(28%) scale(.94)}}
+  #shop{position:relative;z-index:1}
+ }
+}
 
 button.bag-full, #label.bag-full {
   color: #171714;
